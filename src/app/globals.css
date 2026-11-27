@@ -1,0 +1,91 @@
+@import "tailwindcss";
+
+@theme {
+  --color-marca-50: #ecfdf5;
+  --color-marca-100: #d1fae5;
+  --color-marca-500: #10b981;
+  --color-marca-600: #059669;
+  --color-marca-700: #047857;
+  --color-marca-900: #064e3b;
+}
+
+:root {
+  --fondo: #f4f5f7;
+  --superficie: #ffffff;
+  --texto: #111827;
+  --suave: #6b7280;
+  --borde: #e5e7eb;
+  color-scheme: light;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --fondo: #0b0f14;
+    --superficie: #151b23;
+    --texto: #f3f4f6;
+    --suave: #9ca3af;
+    --borde: #263040;
+    color-scheme: dark;
+  }
+}
+
+@theme inline {
+  --color-fondo: var(--fondo);
+  --color-superficie: var(--superficie);
+  --color-texto: var(--texto);
+  --color-suave: var(--suave);
+  --color-borde: var(--borde);
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  background: var(--fondo);
+  color: var(--texto);
+  font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* En iPhone, inputs de menos de 16px hacen zoom al tocarlos */
+input,
+select,
+textarea {
+  font-size: 16px;
+}
+
+@utility campo {
+  @apply w-full rounded-xl border border-borde bg-superficie px-3 py-2.5 text-texto outline-none transition focus:border-marca-500 focus:ring-2 focus:ring-marca-500/30 disabled:opacity-60;
+}
+
+@utility etiqueta {
+  @apply mb-1 block text-sm font-medium text-suave;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-xl px-4 py-2.5 font-semibold transition active:scale-[0.98] disabled:pointer-events-none disabled:opacity-50;
+}
+
+@utility btn-primario {
+  @apply btn bg-marca-600 text-white hover:bg-marca-700;
+}
+
+@utility btn-secundario {
+  @apply btn border border-borde bg-superficie text-texto hover:bg-fondo;
+}
+
+@utility btn-peligro {
+  @apply btn bg-red-600 text-white hover:bg-red-700;
+}
+
+@utility tarjeta {
+  @apply rounded-2xl border border-borde bg-superficie p-4 shadow-sm;
+}
+
+.pb-seguro {
+  padding-bottom: calc(env(safe-area-inset-bottom) + 5rem);
+}
+.pb-nav {
+  padding-bottom: env(safe-area-inset-bottom);
+}
